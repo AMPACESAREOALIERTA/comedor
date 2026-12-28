@@ -37,7 +37,7 @@ svg{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 details{border-top:1px solid var(--linea);padding:12px 0}summary{font-weight:800;cursor:pointer;min-height:32px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px 10px;text-align:right;border-top:1px solid var(--linea);font-size:15px}td:first-child,th:first-child{text-align:left}th{line-height:1.2;vertical-align:bottom}tfoot td{font-weight:800}
 .hojas{display:grid;grid-template-columns:1fr 1fr;gap:0}.tj{border:1px dashed #888;padding:5mm;display:flex;gap:4mm;align-items:center;height:54mm;background:#fff;color:#111;break-inside:avoid;overflow:hidden;font-size:13px;line-height:1.3}.tj svg{width:34mm;height:34mm;flex:none}.tj b{font-size:16px;display:block}.tj code{font:800 16px monospace;display:block;margin-top:4px}
-[aria-busy=true]{opacity:.55;pointer-events:none}
+[aria-busy=true]{opacity:.55;pointer-events:none}#esp{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;padding:14px 24px;border-radius:14px;z-index:9}#esp[hidden]{display:none}
 @media(max-width:560px){.hojas{grid-template-columns:1fr}.tj{height:auto}.cuatro{grid-template-columns:1fr 1fr}}
 @media print{@page{size:A4;margin:10mm}.np,.tapa{display:none!important}body{background:#fff}main{padding:0;max-width:none!important}.hojas{grid-template-columns:1fr 1fr}.tj{height:54mm}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -46,6 +46,7 @@ details{border-top:1px solid var(--linea);padding:12px 0}summary{font-weight:800
 <body>
 <header class="tapa" id="tapa"><div><h1 id="tit">Avisos de comedor</h1><p id="sub"></p></div></header>
 <main id="app" aria-live="polite"><p>Cargando…</p></main>
+<div id="esp" role="status" hidden>Un momento…</div>
 <script>
 {
 const BOOT = (() => { const q = new URLSearchParams(location.hash.slice(1)); return { c: q.get('c') || '', f: q.get('f') || '', k: q.get('k') || '', url: '', centro: '' }; })();
@@ -64,6 +65,7 @@ const call = async (accion, d) => {
   return r.datos;
 };
 addEventListener('hashchange', () => location.reload());
+if (location.protocol === 'http:' && !/^(localhost|127\.)/.test(location.hostname)) location.protocol = 'https:';
 const ico = {
   falta: '<circle cx="12" cy="12" r="6"/><path d="M4 4l16 16"/>', ocasional: '<path d="M5 3v6a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1-3 4-3 7h3zm0 7v11"/>',
   dieta_blanda: '<path d="M3 11h18a9 9 0 0 1-6 9H9a9 9 0 0 1-6-9zM9 7c-1-1 1-2 0-4M14 7c-1-1 1-2 0-4"/>', otro: '<path d="M4 4h16v12H10l-5 4v-4H4zM8 8h8M8 12h5"/>' };
@@ -109,10 +111,12 @@ const V = {
     <label for="rr">Eres su…</label><select id="rr"><option>Madre</option><option>Padre</option><option>Tutor o tutora</option><option>Otro familiar</option></select>
     <label for="rt">Teléfono móvil <small>(obligatorio)</small></label><input id="rt" type="tel" autocomplete="tel" inputmode="tel" required>
     <label for="re">Email <small>(opcional, para recibir la confirmación de tus avisos)</small></label><input id="re" type="email" autocomplete="email">
+    <label for="rc">Código de otro hijo <small>(opcional, si tienes más de uno)</small></label><input id="rc" autocomplete="off" autocapitalize="characters" maxlength="12">
     <details><summary>Protección de datos</summary><p>${esc(S.d.privacidad)}</p></details>
     <label class="c"><input type="checkbox" id="ra"> He leído la información de protección de datos</label><p><button class="b">Entrar</button></p></form>`,
   familia: () => `${avisoHTML()}${S.d.nuevo ? `<div class="msg">¿Añadir a ${esc(S.d.nuevo.nombre)} (${esc(S.d.nuevo.grupo)}) a tu lista?<br><button class="b" data-a="anadirNuevo">Sí, añadir</button></div>` : ''}
-    ${S.d.hijos.map(h => `<section class="nino"><h2>${esc(h.nombre)}</h2><span class="sua">${esc(h.grupo)} · ${h.fijo ? 'Usuario fijo de comedor' : 'No es usuario fijo'}</span><div class="cuatro">
+    ${S.d.hijos.length > 1 ? `<p><b>¿Para quién es el aviso?</b></p><div class="tabs">${S.d.hijos.map(h => `<button data-a="kid" data-id="${esc(h.id)}" aria-pressed="${h.id === elegido().id}">${esc(h.nombre)}</button>`).join('')}</div>` : ''}
+    ${S.d.hijos.filter(h => h.id === elegido().id).map(h => `<section class="nino"><h2>${esc(h.nombre)}</h2><span class="sua">${esc(h.grupo)} · ${h.fijo ? 'Usuario fijo de comedor' : 'No es usuario fijo'}</span><div class="cuatro">
       ${(h.fijo ? ['falta', 'dieta_blanda', 'otro'] : ['ocasional', 'otro']).map(t => `<button data-a="nuevo" data-t="${t}" data-id="${esc(h.id)}">${svg(t)}${TIPO[t]}</button>`).join('')}</div></section>`).join('')}
     <h2>Tus avisos</h2>${S.d.avisos.length ? `<ul class="li">${S.d.avisos.map(v => `<li><div><b>${esc((S.d.hijos.find(h => h.id === v.alumno) || {}).nombre)}: ${TIPO[v.tipo]}</b><br>${v.tipo === 'alergia' ? 'Enviado a la asociación' : larga(v.fecha)}${v.detalle ? `<br><span class="sua">${esc(v.detalle)}</span>` : ''}<br>
       ${v.estado === 'pendiente' ? '<span class="am">Pendiente de confirmar</span>' : v.estado === 'rechazado' ? '<span class="al">No ha sido posible</span>' : v.fuera && v.tipo === 'ocasional' ? '<b>Aceptada</b>' : v.fuera ? '<span class="am">Enviado fuera de plazo</span>' : '<b>Recibido</b>'}</div>
@@ -123,6 +127,7 @@ const V = {
     const h = S.hijo, t = S.tipo, otro = t === 'otro';
     return `${avisoHTML()}<button class="b s p" data-a="volver">‹ Volver</button><h2>${esc(h.nombre)}: ${TIPO[t]}</h2><form data-s="aviso">
     ${otro ? `<label for="at">¿Sobre qué es?</label><select id="at" data-c="tipoOtro"><option value="otro">Otro aviso</option><option value="horario">Horario o quién le recoge</option><option value="alergia">Alergia nueva o cambio de alergia</option></select><label for="ad">Escribe el aviso</label><textarea id="ad" maxlength="500" required></textarea>` : ''}
+    ${herm().length ? `<div id="herm"><label>¿También para…?</label>${herm().map(x => `<label class="c"><input type="checkbox" data-h="${esc(x.id)}"> ${esc(x.nombre)}</label>`).join('')}</div>` : ''}
     <div id="cuando"><label>¿Qué días?</label><div id="cal">${calHTML()}</div></div>
     ${t === 'ocasional' ? '<label class="c"><input type="checkbox" id="ab"> Necesita dieta blanda</label>' : ''}
     ${otro ? '' : '<label for="ad">Comentario <small>(opcional)</small></label><input id="ad" maxlength="300">'}<p><button class="b">Enviar aviso</button></p></form>`;
@@ -203,7 +208,9 @@ const V = {
     ${r && r.incompletos.length ? `<div class="msg t">Días que no entran porque falta cerrar la lista o el recuento: ${r.incompletos.map(f => f.slice(8) + '/' + f.slice(5, 7)).join(', ')}.</div>` : ''}`;
   }
 };
-const invita = a => `Hola. Este es el enlace de ${a.nombre.toLowerCase().replace(/(^|[\s-])(\S)/g, (_, x, y) => x + y.toUpperCase())} para avisar al comedor de faltas, comidas sueltas o dieta blanda:\n${S.d.url}c=${a.codigo}\n\nLa primera vez te pedirá tu nombre y tu teléfono. Si ya has entrado con otro hijo, no abras este enlace: escribe este código en «¿Tienes más hijos en el comedor?»: ${a.codigo.slice(0, 4)}-${a.codigo.slice(4)}\n\nNo lo compartas: quien lo tenga puede enviar avisos en su nombre.`;
+const herm = () => S.d.hijos.filter(x => x.id !== S.hijo.id && (S.tipo === 'otro' || x.fijo === S.hijo.fijo));
+const elegido = () => S.d.hijos.find(h => h.id === S.kid) || S.d.hijos[0] || {};
+const invita = a => `Hola. Este es el enlace de ${a.nombre.toLowerCase().replace(/(^|[\s-])(\S)/g, (_, x, y) => x + y.toUpperCase())} para avisar al comedor de faltas, comidas sueltas o dieta blanda:\n${S.d.url}c=${a.codigo}\n\nLa primera vez te pedirá tu nombre y tu teléfono. Si ya has entrado con otro hijo, entra con aquel enlace y escribe este código en «¿Tienes más hijos en el comedor?»: ${a.codigo.slice(0, 4)}-${a.codigo.slice(4)}\n\nNo lo compartas: quien lo tenga puede enviar avisos en su nombre.`;
 const qr = x => { try { const q = qrcode(0, 'M'); q.addData(x); q.make(); return q.createSvgTag({ cellSize: 3, margin: 6, scalable: true }); } catch (e) { return '<span>QR no disponible</span>'; } };
 const cargaQR = () => window.qrcode ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'; s.onload = ok; s.onerror = () => no(new Error('No se ha podido cargar el generador de QR.')); document.head.append(s); });
 
@@ -220,15 +227,22 @@ function pinta(v, arriba) {
 async function haz(p) {
   if (app.getAttribute('aria-busy') === 'true') return;
   app.setAttribute('aria-busy', 'true');
+  const esp = setTimeout(() => { $('#esp').hidden = false; }, 250);
   limpia();
   try { await p(); } catch (e) {
     S.err = e.message; S.msg = '';
     // Se muestra el error sin borrar lo que se estaba escribiendo
     app.querySelectorAll('.msg.e[role=alert]').forEach(x => x.remove());
     app.insertAdjacentHTML('afterbegin', avisoHTML()); scrollTo(0, 0);
-  } finally { app.removeAttribute('aria-busy'); }
+  } finally { clearTimeout(esp); $('#esp').hidden = true; app.removeAttribute('aria-busy'); }
 }
 const ponFam = r => { S.d = r; S.cal = r.cal; mem.set('f', r.familia); if (r.mensaje) { S.msg = r.mensaje; S.tarde = r.tarde; } };
+const ponNuevo = r => {
+  const antes = new Set(S.d.hijos.map(h => h.id)), n = r.hijos.find(h => !antes.has(h.id));
+  ponFam(r);
+  if (n) S.kid = n.id;
+  S.msg = n ? `Hemos añadido a ${n.nombre} a tu lista. Arriba puedes elegir para quién es cada aviso.` : 'Ese hijo ya estaba en tu lista.';
+};
 const ponDia = r => { S.d = r; S.cal = r.cal; S.fecha = r.fecha; abreCal(r.fecha >= S.cal.hoy && lectivo(r.fecha) ? r.fecha : ''); };
 const irDia = async f => { ponDia(await call('a.dia', { fecha: f || S.fecha })); pinta('dia'); };
 const fm = () => S.rol === 'asociacion' ? { fecha: S.fecha } : {};
@@ -247,9 +261,10 @@ const A = {
   mes: b => { const [a, m] = S.mes.split('-').map(Number); S.mes = new Date(Date.UTC(a, m - 1 + +b.dataset.n, 1)).toISOString().slice(0, 7); pintaCal(); },
   col: b => { const l = [...document.querySelectorAll('#cal [data-f]:not(:disabled)')].map(x => x.dataset.f).filter(f => D(f).getUTCDay() === +b.dataset.w), todos = l.every(f => S.sel.has(f)); l.forEach(f => todos ? S.sel.delete(f) : S.sel.add(f)); pintaCal(); },
   nuevo: b => { limpia(); S.hijo = S.d.hijos.find(h => h.id === b.dataset.id); S.tipo = b.dataset.t; abreCal(''); pinta('aviso'); },
+  kid: b => { limpia(); S.kid = b.dataset.id; pinta('familia', false); },
   volver: () => { limpia(); pinta(S.v === 'ficha' ? 'buscar' : S.v === 'buscar' ? 'monitora' : 'familia'); },
   anular: b => doble(b) && haz(async () => { ponFam(await call('f.anular', { f: S.d.familia, id: b.dataset.id })); pinta('familia'); }),
-  anadirNuevo: () => haz(async () => { ponFam(await call('f.anadir', { f: S.d.familia, c: BOOT.c })); pinta('familia'); }),
+  anadirNuevo: () => haz(async () => { ponNuevo(await call('f.anadir', { f: S.d.familia, c: BOOT.c })); pinta('familia'); }),
   copiar: async b => { const t = b.textContent; try { await navigator.clipboard.writeText(b.dataset.x); b.textContent = 'Copiado'; } catch (e) { const x = document.createElement('textarea'); x.value = b.dataset.x; b.after(x); x.select(); b.textContent = document.execCommand('copy') ? 'Copiado' : 'Cópialo de aquí'; if (b.textContent === 'Copiado') x.remove(); } setTimeout(() => b.textContent = t, 2500); },
   turno: b => { S.turno = b.dataset.t; pinta('monitora', false); },
   buscar: b => { limpia(); S.marca = b.dataset.m; pinta('buscar'); },
@@ -283,9 +298,19 @@ const A = {
 };
 const F = {
   codigo: () => haz(async () => { BOOT.c = $('#cod').value; const r = await call('f.inicio', { c: BOOT.c }); S.d = r; pinta('registro'); }),
-  registro: () => haz(async () => { ponFam(await call('f.registrar', { c: BOOT.c, nombre: $('#rn').value, relacion: $('#rr').value, telefono: $('#rt').value, email: $('#re').value, acepta: $('#ra').checked })); pinta('familia'); }),
-  hijo: () => haz(async () => { ponFam(await call('f.anadir', { f: S.d.familia, c: $('#cod2').value })); S.msg = 'Añadido a tu lista.'; pinta('familia'); }),
-  aviso: () => haz(async () => { const t = S.tipo === 'otro' ? $('#at').value : S.tipo; ponFam(await call('f.avisar', { f: S.d.familia, alumno: S.hijo.id, tipo: t, fechas: [...S.sel], detalle: $('#ad').value, blanda: !!($('#ab') && $('#ab').checked) })); pinta('familia'); }),
+  registro: () => haz(async () => { const otro = $('#rc').value.trim(); ponFam(await call('f.registrar', { c: BOOT.c, nombre: $('#rn').value, relacion: $('#rr').value, telefono: $('#rt').value, email: $('#re').value, acepta: $('#ra').checked })); if (otro) try { ponNuevo(await call('f.anadir', { f: S.d.familia, c: otro })); } catch (e) { S.err = 'Ya has entrado, pero no hemos podido añadir al otro hijo. ' + e.message; } pinta('familia'); }),
+  hijo: () => haz(async () => { ponNuevo(await call('f.anadir', { f: S.d.familia, c: $('#cod2').value })); pinta('familia'); }),
+  aviso: () => haz(async () => {
+    const t = S.tipo === 'otro' ? $('#at').value : S.tipo, detalle = $('#ad').value, blanda = !!($('#ab') && $('#ab').checked), f = S.d.familia;
+    const otros = t === 'alergia' ? [] : [...app.querySelectorAll('[data-h]:checked')].map(x => x.dataset.h), fallos = [];
+    let r = null, tarde = null;
+    for (const id of [S.hijo.id, ...otros]) {
+      try { r = await call('f.avisar', { f, alumno: id, tipo: t, fechas: [...S.sel], detalle, blanda }); if (r.tarde) tarde = r.mensaje; } catch (e) { if (!otros.length) throw e; fallos.push(S.d.hijos.find(h => h.id === id).nombre + ': ' + e.message); }
+    }
+    if (!r) throw new Error(fallos.join('\n'));
+    ponFam(r); if (tarde) { S.msg = tarde; S.tarde = true; } if (fallos.length) S.err = 'No se ha enviado para ' + fallos.join('\n');
+    pinta('familia');
+  }),
   quien: () => { S.quien = $('#qn').value.trim(); mem.set('quien', S.quien); pinta('monitora'); },
   sinficha: () => haz(async () => { S.d = await call('m.marcar', { ...fm(), nombre: $('#sn').value, grupo: $('#sg').value, marca: 'ocasional', por: quien() }); S.msg = 'Apuntado. La asociación comprobará su ficha.'; pinta('monitora'); }),
   avisoA: () => haz(async () => {
@@ -301,7 +326,7 @@ const F = {
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && app.contains(b)) A[b.dataset.a](b); });
 document.addEventListener('submit', e => { const f = e.target.closest('[data-s]'); if (f) { e.preventDefault(); F[f.dataset.s](); } });
 document.addEventListener('input', e => { const i = e.target.dataset.i; if (i === 'buscaF') { S.fq = e.target.value; pintaFichas(); } if (i === 'buscaM') { const q = norm(e.target.value).split(/\s+/).filter(Boolean); q.length ? pintaBusca(validosM().filter(a => q.every(p => norm(a.nombre).split(/\s+/).some(x => x.startsWith(p))))) : $('#res').innerHTML = ''; } });
-document.addEventListener('change', e => { const c = e.target.dataset.c; if (c === 'grupoT') { S.tg = e.target.value; pinta('tarjetas'); } if (c === 'tipoOtro') $('#cuando').hidden = e.target.value === 'alergia'; });
+document.addEventListener('change', e => { const c = e.target.dataset.c; if (c === 'grupoT') { S.tg = e.target.value; pinta('tarjetas'); } if (c === 'tipoOtro') { $('#cuando').hidden = e.target.value === 'alergia'; if ($('#herm')) $('#herm').hidden = e.target.value === 'alergia'; } });
 
 async function arranca() {
   try {
