@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avisos de comedor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a2c);--ink:light-dark(#14233c,#eaf0fa);--sua:light-dark(#54617a,#a9b6cc);--azul:light-dark(#1f56b3,#8db7ff);--boton:#1f56b3;--cuadro:light-dark(#dce8fb,#1b2a45);--linea:light-dark(#c9d5e8,#34435f);--rojo:light-dark(#a81e17,#ffb1a8);--rojof:light-dark(#fde6e3,#4a1c1a);--amb:light-dark(#6d4700,#ffd479);--ambf:light-dark(#fff0c9,#3f3010)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:30px}h2{font-size:22px;margin:30px 0 10px}h3{font-size:18px}p{margin:8px 0}
+.tapa{color:#fff;background-color:#1f56b3;background-image:linear-gradient(90deg,#ffffff22 50%,#0000 50%),linear-gradient(#ffffff22 50%,#0000 50%);background-size:44px 44px;padding:22px 16px}
+.tapa>div,main{max-width:760px;margin:auto}.tapa p{margin:4px 0 0;font-weight:600}main{padding:18px 16px 60px}main.ancho,.tapa.ancho>div{max-width:1080px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:12px;border:2px solid var(--boton);background:var(--boton);color:#fff;font-weight:800;text-decoration:none}
+.b.s{background:none;color:var(--azul);border-color:var(--azul)}.b.p{min-height:44px;padding:4px 12px;font-size:15px}.b.r{background:none;color:var(--rojo);border-color:var(--rojo)}.b:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+label{display:block;font-weight:800;margin:14px 0 4px}label small{font-weight:400;color:var(--sua)}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--linea);border-radius:12px;background:var(--bg)}textarea{min-height:110px}
+label.c{display:flex;gap:10px;align-items:flex-start;font-weight:600}label.c input{width:24px;height:24px;flex:none;margin:1px 0 0}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.fila>.g{flex:1 1 200px}
+.msg{padding:14px 16px;border-radius:14px;margin:14px 0;background:var(--cuadro);font-weight:600;white-space:pre-line}.msg.t{background:var(--ambf);color:var(--amb)}.msg.e{background:var(--rojof);color:var(--rojo)}
+.sua{color:var(--sua)}.al{display:inline-block;background:var(--rojof);color:var(--rojo);font-weight:800;border-radius:8px;padding:2px 9px;margin:3px 0;overflow-wrap:anywhere;white-space:pre-line}.am{display:inline-block;background:var(--ambf);color:var(--amb);font-weight:800;border-radius:8px;padding:1px 8px;font-size:15px}
+.nino{margin:0 0 28px}.nino h2{margin:0 0 2px;font-size:26px}
+.cuatro{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.cuatro button{min-height:132px;border:0;border-radius:18px;background:var(--cuadro);font-weight:800;font-size:18px;line-height:1.2;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.cuatro svg{width:50px;height:50px;stroke:var(--azul)}
+svg{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.li{list-style:none;padding:0;margin:0}.li>li{border-top:1px solid var(--linea);padding:12px 0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.li>li>div:first-child{flex:1 1 230px}
+.cal{max-width:430px}.cal .m{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.cal .d{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cal .d button{min-height:48px;border-radius:12px;border:2px solid var(--linea);background:none;font-weight:800}.cal .d .s{border:0;color:var(--azul);font-size:15px}.cal .d button[aria-pressed=true]{background:var(--boton);border-color:var(--boton);color:#fff}.cal .d button:disabled{opacity:.3;border-color:transparent}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 18px;padding:3px}.tabs button{flex:none;min-height:46px;padding:6px 16px;border-radius:23px;border:0;background:var(--cuadro);font-weight:800}.tabs button[aria-pressed=true]{background:var(--boton);color:#fff}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}.nums div{background:var(--cuadro);border-radius:16px;padding:12px 14px;line-height:1.25}.nums b{display:block;font-size:36px;font-weight:800;line-height:1.1}.nums .y{background:#ffc83d;color:#14233c}
+details{border-top:1px solid var(--linea);padding:12px 0}summary{font-weight:800;cursor:pointer;min-height:32px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px 10px;text-align:right;border-top:1px solid var(--linea);font-size:15px}td:first-child,th:first-child{text-align:left}th{line-height:1.2;vertical-align:bottom}tfoot td{font-weight:800}
+.hojas{display:grid;grid-template-columns:1fr 1fr;gap:0}.tj{border:1px dashed #888;padding:5mm;display:flex;gap:4mm;align-items:center;height:54mm;background:#fff;color:#111;break-inside:avoid;overflow:hidden;font-size:13px;line-height:1.3}.tj svg{width:34mm;height:34mm;flex:none}.tj b{font-size:16px;display:block}.tj code{font:800 16px monospace;display:block;margin-top:4px}
+[aria-busy=true]{opacity:.55;pointer-events:none}
+@media(max-width:560px){.hojas{grid-template-columns:1fr}.tj{height:auto}.cuatro{grid-template-columns:1fr 1fr}}
+@media print{@page{size:A4;margin:10mm}.np,.tapa{display:none!important}body{background:#fff}main{padding:0;max-width:none!important}.hojas{grid-template-columns:1fr 1fr}.tj{height:54mm}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="tapa" id="tapa"><div><h1 id="tit">Avisos de comedor</h1><p id="sub"></p></div></header>
+<main id="app" aria-live="polite"><p>Cargando…</p></main>
+<script>
+{
+const BOOT = (() => { const q = new URLSearchParams(location.hash.slice(1)); return { c: q.get('c') || '', f: q.get('f') || '', k: q.get('k') || '', url: '', centro: '' }; })();
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const mem = { get(k) { try { return localStorage.getItem('comedor_' + k) || ''; } catch (e) { return ''; } }, set(k, v) { try { localStorage.setItem('comedor_' + k, v); } catch (e) {} } };
+const API = 'https://script.google.com/macros/s/AKfycbxaGLtB2upbrY74tdi-cTvFH6G-2RU5Z3UMETTG195ZQ15Q9wnELmA4x1sD0t85TIs/exec';
+const call = async (accion, d) => {
+  let r;
+  try {
+    // Sin cabeceras propias ni cookies: así Google no mira qué cuentas hay en el móvil
+    const x = await fetch(API, { method: 'POST', credentials: 'omit', redirect: 'follow', referrerPolicy: 'no-referrer', body: JSON.stringify({ accion, k: BOOT.k, d: d || {} }) });
+    r = await x.json();
+  } catch (e) { throw new Error('No hay conexión con el comedor. Comprueba internet y vuelve a intentarlo.'); }
+  if (!r.ok) throw new Error(r.error);
+  return r.datos;
+};
+addEventListener('hashchange', () => location.reload());
+const ico = {
+  falta: '<circle cx="12" cy="12" r="6"/><path d="M4 4l16 16"/>', ocasional: '<path d="M5 3v6a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1-3 4-3 7h3zm0 7v11"/>',
+  dieta_blanda: '<path d="M3 11h18a9 9 0 0 1-6 9H9a9 9 0 0 1-6-9zM9 7c-1-1 1-2 0-4M14 7c-1-1 1-2 0-4"/>', otro: '<path d="M4 4h16v12H10l-5 4v-4H4zM8 8h8M8 12h5"/>' };
+const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg>`;
+const TIPO = { falta: 'No viene a comer', ocasional: 'Se queda a comer', dieta_blanda: 'Dieta blanda', horario: 'Horario o recogida', turno: 'Cambio de turno', alergia: 'Alergia', otro: 'Otro aviso' };
+const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const D = f => new Date(f + 'T12:00:00Z');
+const larga = f => { const d = D(f); return `${DIA[d.getUTCDay()]} ${d.getUTCDate()} de ${MES[d.getUTCMonth()]}`; };
+const mas = (f, n) => { const d = D(f); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const S = { rol: '', v: '', d: null, cal: null, sel: new Set(), mes: '', msg: '', tarde: false, err: '' };
+
+const lectivo = f => { const w = D(f).getUTCDay(); return w > 0 && w < 6 && !S.cal.festivos.includes(f) && (!S.cal.fin || f <= S.cal.fin); };
+const proximo = f => { for (let i = 0; i < 100; i++, f = mas(f, 1)) if (lectivo(f)) return f; return f; };
+const avisoHTML = () => (S.err ? `<div class="msg e" role="alert">${esc(S.err)}</div>` : '') + (S.msg ? `<div class="msg ${S.tarde ? 't' : ''}" role="status">${esc(S.msg)}</div>` : '');
+const limpia = () => { S.err = S.msg = ''; S.tarde = false; };
+const alergia = o => o ? `<div><span class="al">${esc(o)}</span></div>` : '';
+
+/* Calendario: se tocan los días; tocar el nombre del día marca todos los de ese mes */
+function calHTML() {
+  const [a, m] = S.mes.split('-').map(Number), n = new Date(Date.UTC(a, m, 0)).getUTCDate(), min = S.cal.hoy;
+  let h = '', primero = true;
+  for (let i = 1; i <= n; i++) {
+    const f = `${S.mes}-${String(i).padStart(2, '0')}`, w = D(f).getUTCDay();
+    if (w < 1 || w > 5) continue;
+    if (primero) { h += '<span></span>'.repeat(w - 1); primero = false; }
+    h += `<button type="button" data-a="dia" data-f="${f}" aria-label="${larga(f)}" aria-pressed="${S.sel.has(f)}" ${f < min || !lectivo(f) ? 'disabled' : ''}>${i}</button>`;
+  }
+  return `<div class="cal"><div class="m"><button type="button" class="b s p" data-a="mes" data-n="-1" ${S.mes <= min.slice(0, 7) ? 'disabled' : ''} aria-label="Mes anterior">‹</button><h3>${MES[m - 1]} ${a}</h3><button type="button" class="b s p" data-a="mes" data-n="1" aria-label="Mes siguiente">›</button></div>
+  <div class="d">${['Lun', 'Mar', 'Mié', 'Jue', 'Vie'].map((x, i) => `<button type="button" class="s" data-a="col" data-w="${i + 1}" aria-label="Marcar todos: ${x}">${x}</button>`).join('')}${h}</div>
+  <p class="sua">${S.sel.size ? `${S.sel.size} ${S.sel.size === 1 ? 'día elegido' : 'días elegidos'}` : 'Toca los días. Si tocas «Mar», se marcan todos los martes del mes.'}</p></div>`;
+}
+const pintaCal = () => { const c = $('#cal'); if (c) c.innerHTML = calHTML(); };
+const abreCal = f => { S.sel = new Set(f ? [f] : []); S.mes = (f || proximo(S.cal.hoy)).slice(0, 7); };
+
+/* ================= FAMILIAS ================= */
+const V = {
+  entrada: () => `${avisoHTML()}<h2>Escribe el código de la tarjeta</h2><p>Está debajo del QR de la tarjeta que os ha dado el comedor.</p>
+    <form data-s="codigo"><label for="cod">Código</label><input id="cod" autocomplete="off" autocapitalize="characters" placeholder="ABCD-2345" maxlength="12" required><p><button class="b">Continuar</button></p></form>`,
+  registro: () => `${avisoHTML()}<h2>Tarjeta de ${esc(S.d.nombre)} (${esc(S.d.grupo)})</h2><p>Solo la primera vez, necesitamos saber quién eres.</p>
+    <form data-s="registro"><label for="rn">Tu nombre y apellidos</label><input id="rn" autocomplete="name" required>
+    <label for="rr">Eres su…</label><select id="rr"><option>Madre</option><option>Padre</option><option>Tutor o tutora</option><option>Otro familiar</option></select>
+    <label for="rt">Teléfono móvil <small>(obligatorio)</small></label><input id="rt" type="tel" autocomplete="tel" inputmode="tel" required>
+    <label for="re">Email <small>(opcional, para recibir la confirmación de tus avisos)</small></label><input id="re" type="email" autocomplete="email">
+    <details><summary>Protección de datos</summary><p>${esc(S.d.privacidad)}</p></details>
+    <label class="c"><input type="checkbox" id="ra"> He leído la información de protección de datos</label><p><button class="b">Entrar</button></p></form>`,
+  familia: () => `${avisoHTML()}${S.d.nuevo ? `<div class="msg">¿Añadir a ${esc(S.d.nuevo.nombre)} (${esc(S.d.nuevo.grupo)}) a tu lista?<br><button class="b" data-a="anadirNuevo">Sí, añadir</button></div>` : ''}
+    ${S.d.hijos.map(h => `<section class="nino"><h2>${esc(h.nombre)}</h2><span class="sua">${esc(h.grupo)} · ${h.fijo ? 'Usuario fijo de comedor' : 'No es usuario fijo'}</span><div class="cuatro">
+      ${(h.fijo ? ['falta', 'dieta_blanda', 'otro'] : ['ocasional', 'otro']).map(t => `<button data-a="nuevo" data-t="${t}" data-id="${esc(h.id)}">${svg(t)}${TIPO[t]}</button>`).join('')}</div></section>`).join('')}
+    <h2>Tus avisos</h2>${S.d.avisos.length ? `<ul class="li">${S.d.avisos.map(v => `<li><div><b>${esc((S.d.hijos.find(h => h.id === v.alumno) || {}).nombre)}: ${TIPO[v.tipo]}</b><br>${v.tipo === 'alergia' ? 'Enviado a la asociación' : larga(v.fecha)}${v.detalle ? `<br><span class="sua">${esc(v.detalle)}</span>` : ''}<br>
+      ${v.estado === 'pendiente' ? '<span class="am">Pendiente de confirmar</span>' : v.estado === 'rechazado' ? '<span class="al">No ha sido posible</span>' : v.fuera && v.tipo === 'ocasional' ? '<b>Aceptada</b>' : v.fuera ? '<span class="am">Enviado fuera de plazo</span>' : '<b>Recibido</b>'}</div>
+      ${v.estado === 'rechazado' ? '' : `<button class="b r p" data-a="anular" data-id="${esc(v.id)}">Anular</button>`}</li>`).join('')}</ul>` : '<p class="sua">No tienes avisos pendientes.</p>'}
+    <h2>¿Tienes más hijos en el comedor?</h2><form data-s="hijo" class="fila"><div class="g"><label for="cod2">Código de su tarjeta</label><input id="cod2" autocomplete="off" autocapitalize="characters" maxlength="12" required></div><button class="b s">Añadir</button></form>
+    ${BOOT.url ? `<h2>Tu enlace personal</h2><p>Guárdalo para entrar sin la tarjeta. No lo compartas.</p><button class="b s" data-a="copiar" data-x="${esc(BOOT.url + 'f=' + S.d.familia)}">Copiar mi enlace</button>` : ''}`,
+  aviso: () => {
+    const h = S.hijo, t = S.tipo, otro = t === 'otro';
+    return `${avisoHTML()}<button class="b s p" data-a="volver">‹ Volver</button><h2>${esc(h.nombre)}: ${TIPO[t]}</h2><form data-s="aviso">
+    ${otro ? `<label for="at">¿Sobre qué es?</label><select id="at" data-c="tipoOtro"><option value="otro">Otro aviso</option><option value="horario">Horario o quién le recoge</option><option value="alergia">Alergia nueva o cambio de alergia</option></select><label for="ad">Escribe el aviso</label><textarea id="ad" maxlength="500" required></textarea>` : ''}
+    <div id="cuando"><label>¿Qué días?</label><div id="cal">${calHTML()}</div></div>
+    ${t === 'ocasional' ? '<label class="c"><input type="checkbox" id="ab"> Necesita dieta blanda</label>' : ''}
+    ${otro ? '' : '<label for="ad">Comentario <small>(opcional)</small></label><input id="ad" maxlength="300">'}<p><button class="b">Enviar aviso</button></p></form>`;
+  },
+
+  /* ================= MONITORA ================= */
+  monitora: () => {
+    const r = S.d;
+    if (!r.lectivo) return `${avisoHTML()}<p>Hoy no hay comedor.</p>`;
+    const l = r.lista.filter(x => (!S.turno || x.turno === S.turno) && (x.falta || x.ocasional || x.real || x.blanda || x.avisos.length));
+    const fila = x => `<li><div><b>${esc(x.nombre)}</b> <span class="sua">${esc(x.grupo)}</span>${alergia(x.obs)}${x.blanda ? '<div><span class="am">Dieta blanda</span></div>' : ''}${x.pendiente ? '<div><span class="am">Pendiente de la asociación</span></div>' : ''}
+      ${x.avisos.filter(v => v.detalle).map(v => `<div class="sua">${v.tipo === 'turno' ? 'Hoy come en el turno ' : ''}${esc(v.detalle)}</div>`).join('')}</div>
+      ${x.real ? `<b>${{ no_ha_venido: 'No ha comido', ha_venido: 'Ha venido a comer', ocasional: 'Se ha quedado a comer' }[x.real.marca]}</b><button class="b s p" data-a="deshacer" data-id="${esc(x.real.id)}">Deshacer</button>`
+        : x.come ? `<button class="b s p" data-a="marca" data-m="no_ha_venido" data-id="${esc(x.id)}">No ha venido</button>` : `<button class="b s p" data-a="marca" data-m="ha_venido" data-id="${esc(x.id)}">Sí ha venido</button>`}</li>`;
+    const sec = (t, f) => { const y = l.filter(f); return y.length ? `<h2>${t} (${y.length})</h2><ul class="li">${y.map(fila).join('')}</ul>` : ''; };
+    return `${avisoHTML()}<div class="tabs">${['', ...Object.keys(r.turnos)].map(t => `<button data-a="turno" data-t="${esc(t)}" aria-pressed="${S.turno === t}">${t ? 'Turno ' + esc(t) : 'Todos'}</button>`).join('')}</div>
+    <p>Apunta solo lo que ha sido <b>distinto</b> de la lista.</p><div class="fila"><button class="b" data-a="buscar" data-m="ocasional">Se ha quedado sin avisar</button><button class="b s" data-a="buscar" data-m="no_ha_venido">Falta sin avisar</button></div>
+    ${sec('Apuntado hoy', x => x.real)}${r.sinFicha.length ? `<h2>Sin ficha</h2><ul class="li">${r.sinFicha.map(x => `<li><div><b>${esc(x.alumno)}</b> ${esc(x.grupo)}<div><span class="al">Alergias sin comprobar</span></div></div><button class="b s p" data-a="deshacer" data-id="${esc(x.id)}">Deshacer</button></li>`).join('')}</ul>` : ''}
+    ${sec('Avisados: faltan', x => !x.real && x.falta && !x.conflicto)}${sec('Avisados: ocasionales', x => !x.real && x.ocasional && !x.conflicto)}${sec('Avisos contradictorios', x => !x.real && x.conflicto)}${sec('Dietas blandas y otros avisos', x => !x.real && !x.falta && !x.ocasional)}
+    <h2>Al terminar</h2>${r.cierreReal ? `<div class="msg">Recuento cerrado por ${esc(r.cierreReal.por)} a las ${esc(r.cierreReal.momento.slice(11, 16))}: han comido ${esc(r.cierreReal.menus)}.</div>` : '<p>Cierra el recuento cuando hayan comido todos los turnos.</p>'}<button class="b" data-a="cerrarReal">${r.cierreReal ? 'Volver a cerrar' : 'Cerrar el recuento de hoy'}</button>`;
+  },
+  quien: () => `${avisoHTML()}<h2>¿Quién apunta hoy?</h2><form data-s="quien"><label for="qn">Tu nombre</label><input id="qn" autocomplete="name" required><p><button class="b">Empezar</button></p></form>`,
+  buscar: () => `${avisoHTML()}<button class="b s p" data-a="volver">‹ Volver</button><h2>${S.marca === 'ocasional' ? 'Se ha quedado sin avisar' : 'Falta sin avisar'}</h2>
+    <label for="bq">Busca por nombre</label><input id="bq" data-i="buscaM" autocomplete="off" placeholder="Escribe las primeras letras"><p class="sua">O toca su grupo:</p><div class="fila">${S.d.grupos.map(g => `<button class="b s p" data-a="grupo" data-g="${esc(g.grupo)}">${esc(g.grupo)}</button>`).join('')}</div><div id="res"></div>
+    ${S.marca === 'ocasional' ? `<details><summary>No aparece en el listado</summary><form data-s="sinficha"><label for="sn">Nombre y apellidos</label><input id="sn" required><label for="sg">Grupo</label><select id="sg">${S.d.grupos.map(g => `<option>${esc(g.grupo)}</option>`).join('')}</select><div class="msg e">Comprueba sus alergias antes de servirle.</div><button class="b">Apuntar</button></form></details>` : ''}`,
+  ficha: () => `<button class="b s p" data-a="volver">‹ Volver</button><h2>${esc(S.f.nombre)}</h2><p>${esc(S.f.grupo)}</p>${S.f.obs ? `<div class="msg e" style="font-size:21px">${esc(S.f.obs)}</div>` : '<div class="msg">No constan alergias ni dietas.</div>'}<button class="b" data-a="marca" data-m="${S.marca}" data-id="${esc(S.f.id)}">${S.marca === 'ocasional' ? 'Se ha quedado a comer' : 'No ha venido'}</button>`,
+
+  /* ================= ASOCIACIÓN ================= */
+  tabs: () => `<nav class="tabs np">${[['dia', 'Día'], ['email', 'Email del colegio'], ['fichas', 'Fichas'], ['tarjetas', 'Tarjetas'], ['informe', 'Informe']].map(([k, t]) => `<button data-a="tab" data-t="${k}" aria-pressed="${S.v === k}">${t}</button>`).join('')}</nav>${avisoHTML()}`,
+  dia: () => {
+    const r = S.d, m = r.mensajes, pend = r.lista.filter(x => x.pendiente), conf = r.lista.filter(x => x.conflicto);
+    const n = k => Object.values(r.turnos).reduce((s, t) => s + t[k], 0);
+    const pant = (t, h) => h ? `<h2>${t}</h2><ul class="li">${h}</ul>` : '';
+    const fila = x => `<li><div><b>${esc(x.nombre)}</b> <span class="sua">${esc(x.grupo)}</span>${alergia(x.obs)}${x.avisos.map(v => `<div class="fila"><span>${TIPO[v.tipo]}${v.detalle ? ': ' + (v.tipo === 'turno' ? 'turno ' : '') + esc(v.detalle) : ''} <span class="sua">· ${esc(v.origen)} ${esc(v.enviado.slice(0, 10) === r.fecha ? v.enviado.slice(11, 16) : v.enviado.slice(8, 10) + '/' + v.enviado.slice(5, 7))}</span>${v.fuera ? ' <span class="am">Fuera de plazo</span>' : ''}</span><button class="b r p" data-a="responder" data-e="anulado" data-id="${esc(v.id)}">Quitar</button></div>`).join('')}${x.real ? `<div><b>Real: ${{ no_ha_venido: 'no ha comido', ha_venido: 'ha venido', ocasional: 'se ha quedado' }[x.real.marca]}</b> <span class="sua">${esc(x.real.por)}</span></div>` : ''}</div></li>`;
+    const wa = (t, x) => `<li><div><b>${t}</b></div><a class="b p" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(x)}">Abrir WhatsApp</a><button class="b s p" data-a="copiar" data-x="${esc(x)}">Copiar</button><details style="flex-basis:100%;border:0;padding:0"><summary>Ver mensaje</summary><p style="white-space:pre-line">${esc(x)}</p></details></li>`;
+    return `${V.tabs()}<div class="fila"><button class="b s p" data-a="fecha" data-n="-1" aria-label="Día anterior">‹</button><h2 style="margin:0">${larga(r.fecha)}</h2><button class="b s p" data-a="fecha" data-n="1" aria-label="Día siguiente">›</button><button class="b s p" data-a="recargar">Actualizar</button></div>
+    ${r.lectivo ? '' : '<div class="msg t">Este día no hay comedor.</div>'}
+    <div class="nums"><div class="y"><b>${r.total}</b>menús de alumnado</div><div><b>${n('faltas')}</b>faltas</div><div><b>${n('ocasionales')}</b>ocasionales</div><div><b>${n('blandas')}</b>dietas blandas</div><div><b>${r.adultos.total}</b>adultos</div></div>
+    <p>${Object.entries(r.turnos).map(([t, x]) => `Turno ${esc(t)}: <b>${x.menus}</b> menús`).join(' · ')}</p>
+    ${pant('Ocasionales por confirmar', pend.map(x => `<li><div><b>${esc(x.nombre)}</b> ${esc(x.grupo)}${alergia(x.obs)}</div>${x.avisos.filter(v => v.tipo === 'ocasional' && v.estado === 'pendiente').map(v => `<button class="b p" data-a="responder" data-e="aceptado" data-id="${esc(v.id)}">Aceptar</button><button class="b r p" data-a="responder" data-e="rechazado" data-id="${esc(v.id)}">No es posible</button>`).join('')}</li>`).join(''))}
+    ${pant('Cambios de alergia por revisar', r.alergias.map(v => `<li><div><b>${esc(v.alumno)}</b> ${esc(v.grupo)}<br>${esc(v.detalle)}<br><span class="sua">${esc(v.por)}</span></div><button class="b s p" data-a="verFicha" data-id="${esc(v.alumno_id)}">Abrir ficha</button><button class="b p" data-a="responder" data-e="aceptado" data-id="${esc(v.id)}">Revisado</button></li>`).join(''))}
+    ${conf.length ? `<div class="msg t">Hay avisos contradictorios. Se cuenta su menú hasta que quites uno de los dos: ${conf.map(x => esc(x.nombre)).join(', ')}.</div>` : ''}
+    <h2>Cerrar y enviar</h2>${r.cierre ? `<div class="msg">Lista cerrada a las ${esc(r.cierre.momento.slice(11, 16))} con ${esc(r.cierre.menus)} menús.</div>` : '<p>Cierra la lista cuando la vayas a pasar a cocina, sobre las 11:00.</p>'}
+    <button class="b" data-a="cerrar" ${r.lectivo ? '' : 'disabled'}>${r.cierre ? 'Volver a cerrar' : 'Cerrar la lista'}</button>
+    ${r.cierre ? `<ul class="li" style="margin-top:12px">${m.nuevo ? wa('Solo los cambios desde el cierre', m.nuevo) : ''}${wa('Cocina', m.cocina)}${Object.keys(m).filter(k => k.startsWith('turno')).map(k => wa('Coordinadora del turno ' + esc(k.slice(5)), m[k])).join('')}</ul>` : ''}
+    <h2>Añadir un aviso</h2><form data-s="avisoA"><label for="aq">Alumno</label><input id="aq" list="als" autocomplete="off" placeholder="Escribe su nombre" required><datalist id="als">${r.alumnos.map(a => `<option value="${esc(a.nombre + ' (' + a.grupo + ')')}">`).join('')}</datalist>
+      <div class="fila"><div class="g"><label for="ax">Aviso</label><select id="ax">${['falta', 'ocasional', 'dieta_blanda', 'horario', 'turno', 'otro'].map(t => `<option value="${t}">${TIPO[t]}</option>`).join('')}</select></div><div class="g"><label for="ao">Quién avisa</label><select id="ao"><option value="cole">El colegio</option><option value="familia en persona">La familia, en persona</option><option value="asociacion">La asociación</option></select></div></div>
+      <label for="ad">Detalle <small>(en un cambio de turno, escribe 1 o 2)</small></label><input id="ad" maxlength="500"><label>Días</label><div id="cal">${calHTML()}</div><p><button class="b">Guardar aviso</button></p></form>
+    <h2>Lista del día (${r.lista.length})</h2>${r.lista.length ? `<ul class="li">${r.lista.map(fila).join('')}</ul>` : '<p class="sua">Todavía no hay avisos.</p>'}
+    ${r.cierreReal ? `<div class="msg">Recuento de la monitora cerrado: han comido ${esc(r.cierreReal.menus)}.</div>` : ''}<p>${r.fecha <= S.cal.hoy && r.lectivo ? '<button class="b s" data-a="irReal">Apuntar lo real de este día</button>' : ''}</p>
+    <details><summary>Adultos (${r.adultos.total})</summary>${r.adultos.avisos.length ? `<ul class="li">${r.adultos.avisos.map(v => `<li><div>${esc(v.nombre)} · ${v.tipo === 'falta' ? 'falta' : 'ocasional'}</div><button class="b r p" data-a="quitarAd" data-id="${esc(v.id)}">Quitar</button></li>`).join('')}</ul>` : ''}
+      <form data-s="adultos"><p>Adultos que comen habitualmente. Se mantienen hasta que los cambies.</p><div class="fila">${[['profesorado', 'Profesorado'], ['direccion', 'Dirección'], ['auxiliar', 'Auxiliares'], ['equipo_comedor', 'Equipo de comedor']].map(([k, t]) => `<div class="g"><label for="z${k}">${t}</label><input id="z${k}" type="number" min="0" max="200" value="${esc(r.adultos[k])}"></div>`).join('')}</div><p><button class="b s">Guardar adultos</button></p></form></details>`;
+  },
+  email: () => `${V.tabs()}<h2>Email del colegio para el ${larga(S.fecha)}</h2>${S.an ? `
+    <p>Revisa la propuesta. Lo dudoso está sin marcar.</p><ul class="li">${S.an.propuestas.map((p, i) => `<li><label class="c" style="margin:0;flex:1 1 260px"><input type="checkbox" id="p${i}" ${p.duda ? '' : 'checked'} ${p.posible ? '' : 'disabled'}><span>${esc(p.nombre)} <span class="sua">${esc(p.grupo)}</span> · ${p.tipo === 'falta' ? 'Falta' : 'Ocasional'}${alergia(p.obs)}${p.duda ? `<br><span class="am">${esc(p.duda)}</span>` : ''}${p.nota ? `<br><span class="am">${esc(p.nota)}</span>` : ''}<br><small class="sua">${esc(p.linea)}</small></span></label></li>`).join('')}
+    ${S.an.adultos.map((p, i) => `<li><label class="c" style="margin:0"><input type="checkbox" id="q${i}" checked><span>${esc(p.nombre)} <span class="sua">adulto, ${{ profesorado: 'profesorado', direccion: 'dirección', auxiliar: 'auxiliar', equipo_comedor: 'equipo de comedor' }[p.categoria]}</span> · ${p.tipo === 'falta' ? 'Falta' : 'Ocasional'}</span></label></li>`).join('')}</ul>
+    ${S.an.sin.length ? `<div class="msg t">No he reconocido estas líneas. Añádelas a mano desde «Día»:<br>${S.an.sin.map(esc).join('<br>')}</div>` : ''}<p class="fila"><button class="b" data-a="guardarEmail">Guardar lo marcado</button><button class="b s" data-a="otroEmail">Pegar otro texto</button></p>`
+    : `<form data-s="email"><label for="et">Pega aquí el texto del email</label><textarea id="et" style="min-height:240px" required></textarea><p><button class="b">Buscar los nombres</button></p></form>`}`,
+  fichas: () => `${V.tabs()}<div class="fila"><div class="g"><label for="fq">Buscar alumno</label><input id="fq" data-i="buscaF" autocomplete="off" value="${esc(S.fq || '')}"></div><button class="b s" data-a="editar" data-id="">Alta nueva</button></div><div id="res"></div>`,
+  editar: () => {
+    const a = S.f;
+    return `${V.tabs()}<button class="b s p" data-a="tab" data-t="fichas">‹ Fichas</button><h2>${a.id ? esc(a.completo) : 'Alta nueva'}</h2><form data-s="ficha"><div class="fila"><div class="g"><label for="en">Nombre</label><input id="en" value="${esc(a.nombre)}" required></div><div class="g"><label for="e1">Primer apellido</label><input id="e1" value="${esc(a.apellido1)}" required></div><div class="g"><label for="e2">Segundo apellido</label><input id="e2" value="${esc(a.apellido2)}"></div><div class="g"><label for="eg">Grupo</label><select id="eg">${S.d.grupos.map(g => `<option ${g.grupo === a.grupo ? 'selected' : ''}>${esc(g.grupo)}</option>`).join('')}</select></div></div>
+    <label for="eo">Alergias, dieta y observaciones</label><textarea id="eo" maxlength="1000">${esc(a.obs)}</textarea><label class="c"><input type="checkbox" id="eu" ${a.usuario ? 'checked' : ''}> Usuario fijo de comedor</label>
+    <div class="fila"><div class="g"><label for="ei">Desde <small>(vacío: ya lo es)</small></label><input id="ei" type="date" value="${esc(a.inicio)}"></div><div class="g"><label for="eb">Baja desde</label><input id="eb" type="date" value="${esc(a.baja)}"></div></div><label class="c"><input type="checkbox" id="ea" ${a.activo ? 'checked' : ''}> Sigue en el colegio</label><p><button class="b">Guardar ficha</button></p></form>
+    ${a.id ? `<h2>Contactos</h2>${a.contactos.length ? `<ul class="li">${a.contactos.map(c => `<li><div><b>${esc(c.nombre)}</b> ${esc(c.relacion)}<br>${esc(c.telefono)} ${esc(c.email)}</div></li>`).join('')}</ul>` : '<p class="sua">Todavía no ha entrado ninguna familia.</p>'}
+    <h2>Tarjeta</h2><p>Código: <b>${esc(a.codigo.slice(0, 4) + '-' + a.codigo.slice(4))}</b></p><p><button class="b" data-a="copiar" data-x="${esc(invita(a))}">Copiar mensaje para la familia</button></p><p class="sua">Lleva su enlace directo. Envíalo solo a su familia, nunca a un grupo.</p><p>Si se pierde la tarjeta, crea un código nuevo. Si la ha usado otra persona, quita también los accesos: la familia tendrá que volver a entrar con la tarjeta nueva.</p><div class="fila"><button class="b s" data-a="codigo" data-d="">Código nuevo</button><button class="b r" data-a="codigo" data-d="1">Código nuevo y quitar accesos</button></div>` : ''}`;
+  },
+  tarjetas: () => {
+    const l = S.d.fichas.filter(a => a.activo && (!S.tg || a.grupo === S.tg)).sort((a, b) => a.completo.localeCompare(b.completo));
+    return `${V.tabs()}<div class="np"><label for="tg">Grupo</label><select id="tg" data-c="grupoT"><option value="">Elige un grupo</option>${S.d.grupos.map(g => `<option ${g.grupo === S.tg ? 'selected' : ''}>${esc(g.grupo)}</option>`).join('')}</select>${S.tg ? `<p>${l.length} tarjetas. Entrégalas en sobre o dobladas: quien tenga la tarjeta puede enviar avisos.</p><p><button class="b" data-a="imprimir">Imprimir o guardar en PDF</button></p>` : ''}</div>
+    ${S.tg ? `<div class="hojas">${l.map(a => `<div class="tj">${qr(S.d.url + 'c=' + a.codigo)}<div><b>${esc(a.completo)}</b>${esc(a.grupo)}<p>Escanea el QR para avisar al comedor de faltas, comidas sueltas o dieta blanda.</p>Código:<code>${esc(a.codigo.slice(0, 4) + '-' + a.codigo.slice(4))}</code></div></div>`).join('')}</div>` : ''}`;
+  },
+  informe: () => {
+    const r = S.inf, t = r && r.total;
+    return `${V.tabs()}<h2>¿Cuántos menús no se han tirado?</h2><p>Compara lo que se habría cocinado solo con los avisos del colegio con lo que se pidió al cerrar la lista y con quien comió de verdad.</p><form data-s="informe" class="fila"><div class="g"><label for="im">Mes</label><input id="im" type="month" value="${esc(S.im || S.cal.hoy.slice(0, 7))}" required></div><button class="b">Calcular</button></form>
+    ${!r ? '' : !r.dias.length ? '<div class="msg t">Ese mes no tiene ningún día completo. Hace falta cerrar la lista y que la monitora cierre el recuento.</div>' : `<div class="nums"><div class="y"><b>${t.evitados}</b>menús que se han evitado</div><div><b>${t.sobranCole}</b>se habrían tirado solo con el colegio</div><div><b>${t.sobranApp}</b>se han tirado con la aplicación</div></div>
+    <div class="scroll"><table><thead><tr><th>Día</th><th>Faltas que avisó el colegio</th><th>Faltas avisadas en total</th><th>Faltas reales</th><th>Tirados solo con el colegio</th><th>Tirados con la aplicación</th><th>Evitados</th><th>Comieron sin menú previsto</th></tr></thead><tbody>${r.dias.map(o => `<tr><td>${o.fecha.slice(8)}/${o.fecha.slice(5, 7)}</td>${['faltasCole', 'faltasTodas', 'faltasReales', 'sobranCole', 'sobranApp', 'evitados', 'faltanApp'].map(k => `<td>${o[k]}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><td>Total</td>${['faltasCole', 'faltasTodas', 'faltasReales', 'sobranCole', 'sobranApp', 'evitados', 'faltanApp'].map(k => `<td>${t[k]}</td>`).join('')}</tr></tfoot></table></div><p class="sua">Guardado en la pestaña «${esc(r.hoja)}» de la hoja de cálculo.</p>`}
+    ${r && r.incompletos.length ? `<div class="msg t">Días que no entran porque falta cerrar la lista o el recuento: ${r.incompletos.map(f => f.slice(8) + '/' + f.slice(5, 7)).join(', ')}.</div>` : ''}`;
+  }
+};
+const invita = a => `Hola. Este es el enlace de ${a.nombre.toLowerCase().replace(/(^|[\s-])(\S)/g, (_, x, y) => x + y.toUpperCase())} para avisar al comedor de faltas, comidas sueltas o dieta blanda:\n${S.d.url}c=${a.codigo}\n\nLa primera vez te pedirá tu nombre y tu teléfono. Si ya has entrado con otro hijo, no abras este enlace: escribe este código en «¿Tienes más hijos en el comedor?»: ${a.codigo.slice(0, 4)}-${a.codigo.slice(4)}\n\nNo lo compartas: quien lo tenga puede enviar avisos en su nombre.`;
+const qr = x => { try { const q = qrcode(0, 'M'); q.addData(x); q.make(); return q.createSvgTag({ cellSize: 3, margin: 6, scalable: true }); } catch (e) { return '<span>QR no disponible</span>'; } };
+const cargaQR = () => window.qrcode ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'; s.onload = ok; s.onerror = () => no(new Error('No se ha podido cargar el generador de QR.')); document.head.append(s); });
+
+function pinta(v, arriba) {
+  if (v) S.v = v;
+  const ancho = S.rol === 'asociacion' && !['monitora', 'buscar', 'ficha', 'quien'].includes(S.v);
+  app.className = $('#tapa').className = ''; $('#tapa').className = 'tapa' + (ancho ? ' ancho' : ''); app.className = ancho ? 'ancho' : '';
+  $('#tit').textContent = S.rol === 'asociacion' ? 'Panel de la asociación' : S.rol === 'monitora' ? 'Recuento del comedor' : 'Avisos de comedor';
+  $('#sub').textContent = (S.v === 'monitora' ? larga(S.d.fecha) : BOOT.centro);
+  app.innerHTML = V[S.v]();
+  if (S.v === 'fichas') pintaFichas();
+  if (arriba !== false || S.err || S.msg) scrollTo(0, 0);
+}
+async function haz(p) {
+  if (app.getAttribute('aria-busy') === 'true') return;
+  app.setAttribute('aria-busy', 'true');
+  limpia();
+  try { await p(); } catch (e) {
+    S.err = e.message; S.msg = '';
+    // Se muestra el error sin borrar lo que se estaba escribiendo
+    app.querySelectorAll('.msg.e[role=alert]').forEach(x => x.remove());
+    app.insertAdjacentHTML('afterbegin', avisoHTML()); scrollTo(0, 0);
+  } finally { app.removeAttribute('aria-busy'); }
+}
+const ponFam = r => { S.d = r; S.cal = r.cal; mem.set('f', r.familia); if (r.mensaje) { S.msg = r.mensaje; S.tarde = r.tarde; } };
+const ponDia = r => { S.d = r; S.cal = r.cal; S.fecha = r.fecha; abreCal(r.fecha >= S.cal.hoy && lectivo(r.fecha) ? r.fecha : ''); };
+const irDia = async f => { ponDia(await call('a.dia', { fecha: f || S.fecha })); pinta('dia'); };
+const fm = () => S.rol === 'asociacion' ? { fecha: S.fecha } : {};
+const irMon = async () => { S.d = await call('m.dia', fm()); S.cal = S.d.cal; pinta(mem.get('quien') || S.quien ? 'monitora' : 'quien'); };
+const quien = () => S.quien || mem.get('quien');
+const doble = b => { if (b.dataset.ok) return true; b.dataset.ok = 1; b.dataset.t0 = b.textContent; b.textContent = '¿Seguro? Toca otra vez'; setTimeout(() => { if (b.isConnected) { delete b.dataset.ok; b.textContent = b.dataset.t0; } }, 4000); return false; };
+function pintaFichas() {
+  const q = norm(S.fq || '').split(/\s+/).filter(Boolean), l = S.d.fichas.filter(a => q.every(p => norm(a.completo + ' ' + a.grupo + ' ' + a.obs).includes(p)));
+  $('#res').innerHTML = `<p class="sua">${l.length} fichas${l.length > 60 ? '; se ven las 60 primeras' : ''}</p><ul class="li">${l.slice(0, 60).map(a => `<li><div><b>${esc(a.completo)}</b> <span class="sua">${esc(a.grupo)} · ${a.usuario ? 'fijo' : 'no fijo'}${a.activo ? '' : ' · ya no está'}</span>${alergia(a.obs)}</div><button class="b s p" data-a="editar" data-id="${esc(a.id)}">Abrir</button></li>`).join('')}</ul>`;
+}
+function pintaBusca(l) { $('#res').innerHTML = `<ul class="li" style="margin-top:12px">${l.slice(0, 40).map(a => `<li><div><b>${esc(a.nombre)}</b> <span class="sua">${esc(a.grupo)}</span>${alergia(a.obs)}</div><button class="b p" data-a="ficha" data-id="${esc(a.id)}">Elegir</button></li>`).join('') || '<li>No hay nadie que coincida.</li>'}</ul>`; }
+const validosM = () => { const y = new Set(S.d.lista.filter(x => x.real || (S.marca === 'ocasional' ? x.come : !x.come)).map(x => x.id)); return S.d.alumnos.filter(a => a.fijo === (S.marca !== 'ocasional') && !y.has(a.id)); };
+
+const A = {
+  dia: b => { const f = b.dataset.f; S.sel.has(f) ? S.sel.delete(f) : S.sel.add(f); pintaCal(); },
+  mes: b => { const [a, m] = S.mes.split('-').map(Number); S.mes = new Date(Date.UTC(a, m - 1 + +b.dataset.n, 1)).toISOString().slice(0, 7); pintaCal(); },
+  col: b => { const l = [...document.querySelectorAll('#cal [data-f]:not(:disabled)')].map(x => x.dataset.f).filter(f => D(f).getUTCDay() === +b.dataset.w), todos = l.every(f => S.sel.has(f)); l.forEach(f => todos ? S.sel.delete(f) : S.sel.add(f)); pintaCal(); },
+  nuevo: b => { limpia(); S.hijo = S.d.hijos.find(h => h.id === b.dataset.id); S.tipo = b.dataset.t; abreCal(''); pinta('aviso'); },
+  volver: () => { limpia(); pinta(S.v === 'ficha' ? 'buscar' : S.v === 'buscar' ? 'monitora' : 'familia'); },
+  anular: b => doble(b) && haz(async () => { ponFam(await call('f.anular', { f: S.d.familia, id: b.dataset.id })); pinta('familia'); }),
+  anadirNuevo: () => haz(async () => { ponFam(await call('f.anadir', { f: S.d.familia, c: BOOT.c })); pinta('familia'); }),
+  copiar: async b => { const t = b.textContent; try { await navigator.clipboard.writeText(b.dataset.x); b.textContent = 'Copiado'; } catch (e) { const x = document.createElement('textarea'); x.value = b.dataset.x; b.after(x); x.select(); b.textContent = document.execCommand('copy') ? 'Copiado' : 'Cópialo de aquí'; if (b.textContent === 'Copiado') x.remove(); } setTimeout(() => b.textContent = t, 2500); },
+  turno: b => { S.turno = b.dataset.t; pinta('monitora', false); },
+  buscar: b => { limpia(); S.marca = b.dataset.m; pinta('buscar'); },
+  grupo: b => pintaBusca(validosM().filter(a => a.grupo === b.dataset.g)),
+  ficha: b => { S.f = S.d.alumnos.find(a => a.id === b.dataset.id); pinta('ficha'); },
+  marca: b => haz(async () => { S.d = await call('m.marcar', { ...fm(), alumno: b.dataset.id, marca: b.dataset.m, por: quien() }); S.msg = 'Apuntado.'; pinta('monitora'); }),
+  deshacer: b => haz(async () => { S.d = await call('m.deshacer', { ...fm(), id: b.dataset.id }); pinta('monitora', false); }),
+  cerrarReal: b => doble(b) && haz(async () => { S.d = await call('m.cerrar', { ...fm(), por: quien() }); S.msg = 'Recuento cerrado. Gracias.'; pinta('monitora'); }),
+  tab: b => haz(async () => {
+    const t = b.dataset.t;
+    if (t === 'dia') return irDia();
+    if (t === 'fichas' || t === 'tarjetas') { S.d = await call('a.fichas'); S.cal = S.d.cal; if (t === 'tarjetas') await cargaQR(); }
+    if (t === 'email') S.an = null;
+    pinta(t);
+  }),
+  fecha: b => haz(() => { let f = mas(S.fecha, +b.dataset.n); for (let i = 0; i < 40 && !lectivo(f); i++) f = mas(f, +b.dataset.n); return irDia(f); }),
+  recargar: () => haz(() => irDia()),
+  responder: b => (b.dataset.e === 'aceptado' || doble(b)) && haz(async () => { ponDia(await call('a.responder', { fecha: S.fecha, id: b.dataset.id, estado: b.dataset.e })); S.msg = 'Guardado.'; pinta('dia'); }),
+  cerrar: () => haz(async () => { ponDia(await call('a.cerrar', { fecha: S.fecha })); S.msg = 'Lista cerrada. Ya puedes enviar los mensajes.'; pinta('dia'); }),
+  quitarAd: b => haz(async () => { ponDia(await call('a.quitarAdulto', { fecha: S.fecha, id: b.dataset.id })); pinta('dia', false); }),
+  irReal: () => haz(() => { S.quien = 'Asociación'; return irMon(); }),
+  verFicha: b => haz(async () => { S.d = await call('a.fichas'); S.f = S.d.fichas.find(a => a.id === b.dataset.id); pinta('editar'); }),
+  editar: b => { limpia(); S.f = S.d.fichas.find(a => a.id === b.dataset.id) || { nombre: '', apellido1: '', apellido2: '', grupo: '', obs: '', usuario: true, activo: true, inicio: '', baja: '', contactos: [] }; pinta('editar'); },
+  codigo: b => doble(b) && haz(async () => { S.d = await call('a.codigo', { id: S.f.id, desvincular: !!b.dataset.d }); S.f = S.d.fichas.find(a => a.id === S.f.id); S.msg = 'Código nuevo creado. Imprime otra tarjeta: la anterior ya no funciona.'; pinta('editar'); }),
+  imprimir: () => window.print(),
+  otroEmail: () => { limpia(); S.an = null; pinta('email'); },
+  guardarEmail: () => haz(async () => {
+    const on = id => $(id) && $(id).checked, items = S.an.propuestas.filter((p, i) => on('#p' + i)).map(p => ({ alumno: p.alumno, tipo: p.tipo, origen: 'cole', fechas: [S.fecha] }));
+    ponDia(await call('a.avisar', { fecha: S.fecha, items, adultos: S.an.adultos.filter((p, i) => on('#q' + i)) })); S.an = null; S.msg = 'Avisos del colegio guardados.'; pinta('dia');
+  })
+};
+const F = {
+  codigo: () => haz(async () => { BOOT.c = $('#cod').value; const r = await call('f.inicio', { c: BOOT.c }); S.d = r; pinta('registro'); }),
+  registro: () => haz(async () => { ponFam(await call('f.registrar', { c: BOOT.c, nombre: $('#rn').value, relacion: $('#rr').value, telefono: $('#rt').value, email: $('#re').value, acepta: $('#ra').checked })); pinta('familia'); }),
+  hijo: () => haz(async () => { ponFam(await call('f.anadir', { f: S.d.familia, c: $('#cod2').value })); S.msg = 'Añadido a tu lista.'; pinta('familia'); }),
+  aviso: () => haz(async () => { const t = S.tipo === 'otro' ? $('#at').value : S.tipo; ponFam(await call('f.avisar', { f: S.d.familia, alumno: S.hijo.id, tipo: t, fechas: [...S.sel], detalle: $('#ad').value, blanda: !!($('#ab') && $('#ab').checked) })); pinta('familia'); }),
+  quien: () => { S.quien = $('#qn').value.trim(); mem.set('quien', S.quien); pinta('monitora'); },
+  sinficha: () => haz(async () => { S.d = await call('m.marcar', { ...fm(), nombre: $('#sn').value, grupo: $('#sg').value, marca: 'ocasional', por: quien() }); S.msg = 'Apuntado. La asociación comprobará su ficha.'; pinta('monitora'); }),
+  avisoA: () => haz(async () => {
+    const t = $('#aq').value, a = S.d.alumnos.filter(x => x.nombre + ' (' + x.grupo + ')' === t);
+    if (a.length !== 1) throw new Error('Elige al alumno de la lista que aparece al escribir.');
+    ponDia(await call('a.avisar', { fecha: S.fecha, items: [{ alumno: a[0].id, tipo: $('#ax').value, origen: $('#ao').value, detalle: $('#ad').value.trim(), fechas: [...S.sel] }] })); S.msg = 'Aviso guardado.'; pinta('dia');
+  }),
+  adultos: () => haz(async () => { ponDia(await call('a.adultos', { fecha: S.fecha, profesorado: $('#zprofesorado').value, direccion: $('#zdireccion').value, auxiliar: $('#zauxiliar').value, equipo_comedor: $('#zequipo_comedor').value })); S.msg = 'Adultos guardados.'; pinta('dia'); }),
+  email: () => haz(async () => { S.an = await call('a.analizar', { fecha: S.fecha, texto: $('#et').value }); pinta('email'); }),
+  ficha: () => haz(async () => { S.d = await call('a.guardar', { id: S.f.id, nombre: $('#en').value, apellido1: $('#e1').value, apellido2: $('#e2').value, grupo: $('#eg').value, obs: $('#eo').value, usuario: $('#eu').checked, inicio: $('#ei').value, baja: $('#eb').value, activo: $('#ea').checked }); S.msg = 'Ficha guardada.'; pinta('fichas'); }),
+  informe: () => haz(async () => { S.im = $('#im').value; S.inf = await call('a.informe', { mes: S.im }); pinta('informe'); })
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && app.contains(b)) A[b.dataset.a](b); });
+document.addEventListener('submit', e => { const f = e.target.closest('[data-s]'); if (f) { e.preventDefault(); F[f.dataset.s](); } });
+document.addEventListener('input', e => { const i = e.target.dataset.i; if (i === 'buscaF') { S.fq = e.target.value; pintaFichas(); } if (i === 'buscaM') { const q = norm(e.target.value).split(/\s+/).filter(Boolean); q.length ? pintaBusca(validosM().filter(a => q.every(p => norm(a.nombre).split(/\s+/).some(x => x.startsWith(p))))) : $('#res').innerHTML = ''; } });
+document.addEventListener('change', e => { const c = e.target.dataset.c; if (c === 'grupoT') { S.tg = e.target.value; pinta('tarjetas'); } if (c === 'tipoOtro') $('#cuando').hidden = e.target.value === 'alergia'; });
+
+async function arranca() {
+  try {
+    const r = await call('rol', { k: BOOT.k });
+    S.rol = r.rol; S.cal = r.cal; BOOT.url = r.url; BOOT.centro = r.centro; S.turno = '';
+    if (r.rol === 'asociacion') { S.fecha = proximo(r.cal.hoy); return await irDia(); }
+    if (r.rol === 'monitora') return await irMon();
+    if (BOOT.k) S.err = 'Este enlace ya no es válido. Pide el enlace actual a la asociación.';
+    const d = await call('f.inicio', { f: BOOT.f || mem.get('f'), c: BOOT.c });
+    if (d.familia) { ponFam(d); return pinta('familia'); }
+    S.d = d; pinta(d.registro ? 'registro' : 'entrada');
+  } catch (e) { S.err = e.message; S.rol = S.rol || 'familia'; if (S.rol === 'familia') { S.d = S.d || {}; pinta('entrada'); } else app.innerHTML = avisoHTML(); }
+}
+window.comedor = { BOOT, arranca, mem };
+arranca();
+}
+</script>
+</body>
+</html>
