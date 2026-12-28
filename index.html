@@ -37,7 +37,7 @@ svg{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 details{border-top:1px solid var(--linea);padding:12px 0}summary{font-weight:800;cursor:pointer;min-height:32px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px 10px;text-align:right;border-top:1px solid var(--linea);font-size:15px}td:first-child,th:first-child{text-align:left}th{line-height:1.2;vertical-align:bottom}tfoot td{font-weight:800}
 .hojas{display:grid;grid-template-columns:1fr 1fr;gap:0}.tj{border:1px dashed #888;padding:5mm;display:flex;gap:4mm;align-items:center;height:54mm;background:#fff;color:#111;break-inside:avoid;overflow:hidden;font-size:13px;line-height:1.3}.tj svg{width:34mm;height:34mm;flex:none}.tj b{font-size:16px;display:block}.tj code{font:800 16px monospace;display:block;margin-top:4px}
-[aria-busy=true]{opacity:.55;pointer-events:none}#esp{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;padding:14px 24px;border-radius:14px;z-index:9}#esp[hidden]{display:none}
+[aria-busy=true]{opacity:.55;pointer-events:none}.varios label.c{margin:0;flex:1;min-height:48px;align-items:center;font-size:18px}.pie{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--linea);padding:12px 0;margin-top:14px}.pie .b{width:100%}#esp{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;padding:14px 24px;border-radius:14px;z-index:9}#esp[hidden]{display:none}
 @media(max-width:560px){.hojas{grid-template-columns:1fr}.tj{height:auto}.cuatro{grid-template-columns:1fr 1fr}}
 @media print{@page{size:A4;margin:10mm}.np,.tapa{display:none!important}body{background:#fff}main{padding:0;max-width:none!important}.hojas{grid-template-columns:1fr 1fr}.tj{height:54mm}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -151,7 +151,7 @@ const V = {
   },
   quien: () => `${avisoHTML()}<h2>¿Quién apunta hoy?</h2><form data-s="quien"><label for="qn">Tu nombre</label><input id="qn" autocomplete="name" required><p><button class="b">Empezar</button></p></form>`,
   buscar: () => `${avisoHTML()}<button class="b s p" data-a="volver">‹ Volver</button><h2>${S.marca === 'ocasional' ? 'Se ha quedado sin avisar' : 'Falta sin avisar'}</h2>
-    <label for="bq">Busca por nombre</label><input id="bq" data-i="buscaM" autocomplete="off" placeholder="Escribe las primeras letras"><p class="sua">O toca su grupo:</p><div class="fila">${S.d.grupos.map(g => `<button class="b s p" data-a="grupo" data-g="${esc(g.grupo)}">${esc(g.grupo)}</button>`).join('')}</div><div id="res"></div>
+    <label for="bq">Busca por nombre</label><input id="bq" data-i="buscaM" autocomplete="off" placeholder="Escribe las primeras letras"><p class="sua">${S.marca === 'ocasional' ? 'O toca su grupo:' : 'O toca un grupo y marca a todos los que faltan. Puedes marcar de varios grupos.'}</p><div class="fila">${S.d.grupos.filter(g => !S.turno || g.turno === S.turno).map(g => `<button class="b s p" data-a="grupo" data-g="${esc(g.grupo)}">${esc(g.grupo)}</button>`).join('')}</div><div id="res"></div>${S.marca === 'ocasional' ? '' : '<div id="pie"></div>'}
     ${S.marca === 'ocasional' ? `<details><summary>No aparece en el listado</summary><form data-s="sinficha"><label for="sn">Nombre y apellidos</label><input id="sn" required><label for="sg">Grupo</label><select id="sg">${S.d.grupos.map(g => `<option>${esc(g.grupo)}</option>`).join('')}</select><div class="msg e">Comprueba sus alergias antes de servirle.</div><button class="b">Apuntar</button></form></details>` : ''}`,
   ficha: () => `<button class="b s p" data-a="volver">‹ Volver</button><h2>${esc(S.f.nombre)}</h2><p>${esc(S.f.grupo)}</p>${S.f.obs ? `<div class="msg e" style="font-size:21px">${esc(S.f.obs)}</div>` : '<div class="msg">No constan alergias ni dietas.</div>'}<button class="b" data-a="marca" data-m="${S.marca}" data-id="${esc(S.f.id)}">${S.marca === 'ocasional' ? 'Se ha quedado a comer' : 'No ha venido'}</button>`,
 
@@ -253,7 +253,16 @@ function pintaFichas() {
   const q = norm(S.fq || '').split(/\s+/).filter(Boolean), l = S.d.fichas.filter(a => q.every(p => norm(a.completo + ' ' + a.grupo + ' ' + a.obs).includes(p)));
   $('#res').innerHTML = `<p class="sua">${l.length} fichas${l.length > 60 ? '; se ven las 60 primeras' : ''}</p><ul class="li">${l.slice(0, 60).map(a => `<li><div><b>${esc(a.completo)}</b> <span class="sua">${esc(a.grupo)} · ${a.usuario ? 'fijo' : 'no fijo'}${a.activo ? '' : ' · ya no está'}</span>${alergia(a.obs)}</div><button class="b s p" data-a="editar" data-id="${esc(a.id)}">Abrir</button></li>`).join('')}</ul>`;
 }
-function pintaBusca(l) { $('#res').innerHTML = `<ul class="li" style="margin-top:12px">${l.slice(0, 40).map(a => `<li><div><b>${esc(a.nombre)}</b> <span class="sua">${esc(a.grupo)}</span>${alergia(a.obs)}</div><button class="b p" data-a="ficha" data-id="${esc(a.id)}">Elegir</button></li>`).join('') || '<li>No hay nadie que coincida.</li>'}</ul>`; }
+function pintaPie() {
+  const p = $('#pie'); if (!p) return;
+  const n = S.d.alumnos.filter(a => S.falt.has(a.id));
+  p.className = n.length ? 'pie' : '';
+  p.innerHTML = n.length ? `<p>${n.map(a => esc(a.nombre)).join(', ')}</p><button class="b" data-a="apuntaFaltas">Apuntar ${n.length} ${n.length === 1 ? 'falta' : 'faltas'}</button>` : '';
+}
+function pintaVarios(l) { $('#res').innerHTML = `<ul class="li varios" style="margin-top:12px">${l.slice(0, 60).map(a => `<li><label class="c"><input type="checkbox" data-c="falta" data-id="${esc(a.id)}" ${S.falt.has(a.id) ? 'checked' : ''}><span>${esc(a.nombre)} <span class="sua">${esc(a.grupo)}</span></span></label></li>`).join('') || '<li>No hay nadie que coincida.</li>'}</ul>`; }
+function pintaBusca(l) {
+  if (S.marca !== 'ocasional') return pintaVarios(l);
+  $('#res').innerHTML = `<ul class="li" style="margin-top:12px">${l.slice(0, 40).map(a => `<li><div><b>${esc(a.nombre)}</b> <span class="sua">${esc(a.grupo)}</span>${alergia(a.obs)}</div><button class="b p" data-a="ficha" data-id="${esc(a.id)}">Elegir</button></li>`).join('') || '<li>No hay nadie que coincida.</li>'}</ul>`; }
 const validosM = () => { const y = new Set(S.d.lista.filter(x => x.real || (S.marca === 'ocasional' ? x.come : !x.come)).map(x => x.id)); return S.d.alumnos.filter(a => a.fijo === (S.marca !== 'ocasional') && !y.has(a.id)); };
 
 const A = {
@@ -267,8 +276,20 @@ const A = {
   anadirNuevo: () => haz(async () => { ponNuevo(await call('f.anadir', { f: S.d.familia, c: BOOT.c })); pinta('familia'); }),
   copiar: async b => { const t = b.textContent; try { await navigator.clipboard.writeText(b.dataset.x); b.textContent = 'Copiado'; } catch (e) { const x = document.createElement('textarea'); x.value = b.dataset.x; b.after(x); x.select(); b.textContent = document.execCommand('copy') ? 'Copiado' : 'Cópialo de aquí'; if (b.textContent === 'Copiado') x.remove(); } setTimeout(() => b.textContent = t, 2500); },
   turno: b => { S.turno = b.dataset.t; pinta('monitora', false); },
-  buscar: b => { limpia(); S.marca = b.dataset.m; pinta('buscar'); },
-  grupo: b => pintaBusca(validosM().filter(a => a.grupo === b.dataset.g)),
+  buscar: b => { limpia(); S.marca = b.dataset.m; S.falt = new Set(); pinta('buscar'); },
+  apuntaFaltas: () => haz(async () => {
+    const ids = [...S.falt], total = ids.length, fallos = [];
+    try {
+      for (const id of ids) {
+        $('#esp').textContent = total > 1 ? `Apuntando ${ids.indexOf(id) + 1} de ${total}…` : 'Un momento…';
+        try { S.d = await call('m.marcar', { ...fm(), alumno: id, marca: 'no_ha_venido', por: quien() }); S.falt.delete(id); } catch (e) { fallos.push(e.message); }
+      }
+    } finally { $('#esp').textContent = 'Un momento…'; }
+    const bien = total - fallos.length;
+    if (fallos.length) { pintaPie(); throw new Error(`Apuntadas ${bien} de ${total}. Faltan las que siguen abajo: vuelve a pulsar el botón. ${fallos[0]}`); }
+    S.msg = bien === 1 ? 'Falta apuntada.' : `${bien} faltas apuntadas.`; pinta('monitora');
+  }),
+  grupo: b => { document.querySelectorAll('[data-a=grupo]').forEach(x => x.classList.toggle('s', x !== b)); pintaBusca(validosM().filter(a => a.grupo === b.dataset.g)); },
   ficha: b => { S.f = S.d.alumnos.find(a => a.id === b.dataset.id); pinta('ficha'); },
   marca: b => haz(async () => { S.d = await call('m.marcar', { ...fm(), alumno: b.dataset.id, marca: b.dataset.m, por: quien() }); S.msg = 'Apuntado.'; pinta('monitora'); }),
   deshacer: b => haz(async () => { S.d = await call('m.deshacer', { ...fm(), id: b.dataset.id }); pinta('monitora', false); }),
@@ -325,8 +346,8 @@ const F = {
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && app.contains(b)) A[b.dataset.a](b); });
 document.addEventListener('submit', e => { const f = e.target.closest('[data-s]'); if (f) { e.preventDefault(); F[f.dataset.s](); } });
-document.addEventListener('input', e => { const i = e.target.dataset.i; if (i === 'buscaF') { S.fq = e.target.value; pintaFichas(); } if (i === 'buscaM') { const q = norm(e.target.value).split(/\s+/).filter(Boolean); q.length ? pintaBusca(validosM().filter(a => q.every(p => norm(a.nombre).split(/\s+/).some(x => x.startsWith(p))))) : $('#res').innerHTML = ''; } });
-document.addEventListener('change', e => { const c = e.target.dataset.c; if (c === 'grupoT') { S.tg = e.target.value; pinta('tarjetas'); } if (c === 'tipoOtro') { $('#cuando').hidden = e.target.value === 'alergia'; if ($('#herm')) $('#herm').hidden = e.target.value === 'alergia'; } });
+document.addEventListener('input', e => { const i = e.target.dataset.i; if (i === 'buscaM') document.querySelectorAll('[data-a=grupo]').forEach(x => x.classList.add('s')); if (i === 'buscaF') { S.fq = e.target.value; pintaFichas(); } if (i === 'buscaM') { const q = norm(e.target.value).split(/\s+/).filter(Boolean); q.length ? pintaBusca(validosM().filter(a => q.every(p => norm(a.nombre).split(/\s+/).some(x => x.startsWith(p))))) : $('#res').innerHTML = ''; } });
+document.addEventListener('change', e => { const c = e.target.dataset.c; if (c === 'falta') { const i = e.target.dataset.id; e.target.checked ? S.falt.add(i) : S.falt.delete(i); pintaPie(); } if (c === 'grupoT') { S.tg = e.target.value; pinta('tarjetas'); } if (c === 'tipoOtro') { $('#cuando').hidden = e.target.value === 'alergia'; if ($('#herm')) $('#herm').hidden = e.target.value === 'alergia'; } });
 
 async function arranca() {
   try {
